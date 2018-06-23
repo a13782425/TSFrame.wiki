@@ -6,6 +6,7 @@
 * [GameLaunch(启动)](##GameLaunch(启动) "启动框架")
 * [System(系统)](##System(系统) "游戏系统")
 * [Entity(实体)](##Entity(实体) "游戏实体")
+* [SharedComponent(共享组件)](##SharedComponent(共享组件))
 * [Pool(对象池)](##Pool(对象池) "对象池说明")
 * [Resources(资源)](##Resources(资源) "资源管理")
 * [Group(组)](##Group(组) "实体组")
@@ -30,6 +31,7 @@
     * Observer SetIsTest(bool)//设置是否是测试版
     * Observer SetResourcesTime(int)//设置资源监测时间,用作资源回收
     * Observer SetFPS(int)//设置游戏帧率
+    * Observer SetUseThread(bool)//是否使用多线程
 ### 示例1
 ```Csharp
     void Awake()
@@ -37,6 +39,7 @@
         Observer.Instance.SetIsTest(false);
         Observer.Instance.SetResourcesTime(180);
         Observer.Instance.SetFPS(60);
+        Observer.Instance.SetUseThread(true);
     }
 ```
 ### 示例2
@@ -45,7 +48,8 @@
     {
         Observer.Instance.SetIsTest(false)
                          .SetResourcesTime(180)
-                         .SetFPS(60);
+                         .SetFPS(60)
+                         .SetUseThread(true);
     }
 ```
 
@@ -75,12 +79,14 @@
     对游戏中系统操作的公共方法
 * API
     * Observer AddSystem([ISystem](System))//添加系统
+    * Observer RemoveSystem<ISystem>() //删除系统,目前不完善
 ### 示例
 ```Csharp
     void Start()
     {
         //添加系统
         Observer.Instance.AddSystem(new System());
+        Observer.Instance.RemoveSystem<System>();
     }
 ```
 
@@ -93,6 +99,7 @@
     * [Entity](Entity) CreateEntityToPool(string)//从对象池中取一个实体
     * [Entity](Entity) CreateEntityToPool(string,[Entity](Entity))//从对象池中取一个实体并设置父亲
     * void SetActive(Entity,bool)//设置实体是否被启用
+    
 ### 示例
 ```Csharp
     void Start()
@@ -113,6 +120,26 @@
         Observer.Instance.SetActive(poolEntityChild,false);
     }
 ```
+
+## SharedComponent(共享组件)
+
+    多个Entity(实体)间共享的组件
+
+* API
+    * SharedComponent GetSharedComponent(int)//获取一个共享组件
+### 示例
+```Csharp
+    void Start()
+    {
+        //创建一个没有父亲的Entity
+        Entity entity = Observer.Instance.CreateEntity();
+
+        SharedComponent shared = Observer.Instance.GetSharedComponent(ComponentIds.Test);
+
+        entity.AddSharedComponent(shared);
+    }
+```
+
 
 ## Pool(对象池)
 

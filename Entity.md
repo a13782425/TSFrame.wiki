@@ -13,16 +13,14 @@
 * API
     * Int32 GetId()//获取唯一ID
     * [ComponentFlag](ComponentFlag) GetComponentFlag()//获取标记
-    * Entity AddComponent(Int64)//添加组件
-    * Entity RemoveComponent(Int64)//删除一个组件
+    * Entity AddComponent(Int32)//添加组件
+    * Entity AddSharedComponent([SharedComponent](Observer))//添加共享组件
+    * Entity RemoveComponent(Int32)//删除一个组件
     * Entity RemoveComponentAll()//删除所有组件
-    * Entity SetValue(string, object)//设置值
     * Entity SetValue([ComponentValue](ComponentValue(组件标识)), object)//设置值
-    * Entity SetValue(Int64, string, object)//设置值
-    * T GetValue<T>(string)//取值
     * T GetValue<T>([ComponentValue](ComponentValue(组件标识)))//取值
-    * T GetValue<T>(Int64, string)//取值
     * Entity CopyComponent(Entity)//将参数里的组件深拷贝到自己
+    * Entity CopySharedComponent(Entity)//将参数里的共享组件深拷贝到自己
 
 ### 示例
 ```Csharp
